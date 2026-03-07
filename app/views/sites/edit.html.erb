@@ -1,0 +1,10 @@
+<div class="crumbs">
+  <%= link_to t('txt.sites', default: 'Sites'), sites_path %> <span class="arrow">&rarr;</span>
+</div>
+
+<h1><%= t('txt.views_sites.edit', default: 'Edit site') %></h1>
+
+<%= form_with model: @site, url: site_path(@site), method: :patch do |f| %>
+  <%= render partial: "form", locals: { form: f } %>
+  <%= f.submit t('txt.save_changes', default: 'Save changes') %> <%= t('txt.or', default: 'or') %> <%= link_to(t('txt.cancel', default: 'Cancel'), sites_path) %>
+<% end %>

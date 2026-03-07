@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "monitoring" do %>
+  <%= button_to t('txt.monitoring_topic', default: 'Monitoring topic'), monitorship_path(@forum, @topic), method: :delete, form: { data: { turbo: true } }, class: "monitor-btn" %>
+<% end %>

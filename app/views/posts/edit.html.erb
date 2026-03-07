@@ -1,0 +1,24 @@
+<h1><%= t('txt.views_posts.edit', default: 'Edit Post') %></h1>
+
+<h2><%= link_to @post.topic.title, forum_topic_path(@post.forum, @post.topic) %></h2>
+
+<%= link_to(t('txt.views_posts.delete', default: 'Delete post'), forum_topic_post_path(@post.forum, @post.topic, @post, page: current_page),
+      class: "utility", data: { turbo_method: :delete, turbo_confirm: t('txt.views_posts.delete_sure', default: 'Delete this post forever?') }) %>
+
+<% if @post.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h2>
+    <ul>
+      <% @post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @post, url: forum_topic_post_path(@post.forum, @post.topic, @post, page: current_page), method: :patch do |f| %>
+  <p id="post_body"><%= f.text_area :body %></p>
+  <p><%= f.submit t('txt.views_posts.save', default: 'Save post') %>
+    <%= t('txt.or', default: 'or') %>
+    <%= link_to t('txt.cancel', default: 'cancel'), forum_topic_path(@post.forum, @post.topic, page: current_page) %></p>
+<% end %>

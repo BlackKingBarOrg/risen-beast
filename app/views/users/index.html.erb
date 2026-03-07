@@ -1,0 +1,47 @@
+<h5><%= t('txt.views_users.find_a_user', default: 'Find a User') %></h5>
+
+<%= form_with url: users_path, method: :get, local: true do %>
+  <p>
+    <label><%= t('txt.views_users.display_name_or_login', default: 'Display name or login') %></label>
+    <%= text_field_tag :q, params[:q] %>
+    <%= submit_tag t('txt.views_users.search_title', default: "Search") %>
+  </p>
+<% end %>
+
+<h1 style="margin-top:0;"><%= t('txt.users', default: 'Users') %></h1>
+<p class="subtitle">
+  <%= user_count %>: <%= active_user_count %>, <%= lurking_user_count %>
+</p>
+
+<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+
+<table border="0" cellspacing="0" cellpadding="0" class="wide forums">
+  <tr>
+    <th class="la" width="88%"><%= t('txt.views_users.name_or_login', default: 'Name / Login') %></th>
+    <% if logged_in? && current_user.admin? -%>
+      <th><%= t('txt.views_users.current_status_title', default: "Current Status") %></th>
+    <% end -%>
+    <th><%= t('txt.views_users.website_title', default: 'Website') %></th>
+    <th width="1%"><%= t('txt.views_users.posts_title', default: 'Posts') %></th>
+  </tr>
+  <% @users.each do |user| -%>
+    <tr>
+      <td><%= link_to user.display_name || user.login, user, class: (user.admin? ? "admin" : nil) %>
+        <span style="color:#666">
+          <%= t('txt.views_users.admin_in_parens', default: "(admin)") if user.admin? %>
+        </span>
+      </td>
+      <% if logged_in? && current_user.admin? -%>
+        <td><%= user.state %></td>
+      <% end -%>
+      <td class="la">
+        <% unless user.website.blank? %>
+          <%= sanitize link_to(user.website.gsub("http://",""), "http://" + user.website.gsub("http://","")) %>
+        <% end %>
+      </td>
+      <td class="ca inv"><%= user.posts.size %></td>
+    </tr>
+  <% end %>
+</table>
+
+<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>

@@ -1,0 +1,37 @@
+<% if form.object.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(form.object.errors.count, "error") %> prohibited this site from being saved:</h2>
+    <ul>
+      <% form.object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<table border="0" cellspacing="0" cellpadding="0" class="noborder nopad wide" id="site_name">
+  <tr>
+    <td>
+      <label for="site_name"><%= t('txt.views_sites.site_title', default: 'Name') %></label><br />
+      <%= form.text_field :name, class: "primary" %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="site_description"><%= t('txt.views_sites.description', default: 'Description') %></label><br />
+      <%= form.text_area :description, class: "primary", size: "52x5" %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="site_tagline"><%= t('txt.views_sites.tagline', default: 'Tagline') %></label><br />
+      <%= form.text_field :tagline, class: "primary" %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="site_host"><%= t('txt.views_sites.site_host', default: 'Host') %></label><br />
+      http://<%= form.text_field :host %>
+    </td>
+  </tr>
+</table>

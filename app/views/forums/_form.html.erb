@@ -1,0 +1,19 @@
+<div class="forum-form">
+  <table border="0" cellspacing="0" cellpadding="0" class="noborder nopad wide">
+    <tr>
+      <td>
+        <label><%= t('txt.views_forums.title', default: 'Title') %></label><br />
+        <%= form.text_field :name, class: "primary" %>
+      </td>
+      <td style="text-align:right">
+        <label><%= t('txt.views_forums.position', default: 'Position') %></label><br />
+        <%= form.text_field :position, size: 5 %>
+      </td>
+    </tr>
+  </table>
+
+  <p id="forum_description">
+    <label><%= t('txt.views_forums.desc', default: 'Description') %></label><br />
+    <%= form.text_area :description, rows: 7 %>
+  </p>
+</div>

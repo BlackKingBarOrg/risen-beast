@@ -1,0 +1,26 @@
+<% if @user.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: users_path do |f| %>
+  <p><label for="login"><%= t('txt.login_name', default: 'Login') %></label><br/>
+  <%= f.text_field :login %></p>
+
+  <p><label for="email"><%= t('txt.email', default: 'Email') %></label><br/>
+  <%= f.text_field :email %></p>
+
+  <p><label for="password"><%= t('txt.password', default: 'Password') %></label><br/>
+  <%= f.password_field :password %></p>
+
+  <p><label for="password_confirmation"><%= t('txt.password_confirm', default: 'Confirm Password') %></label><br/>
+  <%= f.password_field :password_confirmation %></p>
+
+  <p><%= f.submit t('txt.sign_up', default: 'Sign up') %></p>
+<% end %>

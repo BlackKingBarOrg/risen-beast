@@ -1,0 +1,61 @@
+de:
+  txt:
+    forums: Foren
+    users: Benutzer
+    search: Suche
+    settings: Einstellungen
+    signup: Registrieren
+    login: Einloggen
+    logout: Ausloggen
+    invalid_login: "Ung\u00FCltiger Login"
+    successful_login: Login erfolgreich
+    logged_out: Sie sind ausgeloggt
+    forum_created: Das Forum wurde erfolgreich angelegt.
+    forum_updated: Das Forum wurde erfolgreich aktualisiert.
+    locked_topic: Dieses Thema ist gesperrt.
+    latest_post: Letzter Beitrag
+    recent_activity: Neue Aktivitäten
+    recent_posts: Neue Beiträge
+    no_recent_activity: Keine neuen Aktivitäten
+    new_topic: Neues Thema
+    post_topic: Thema starten
+    reply_to_topic: Neuen Beitrag zu diesem Thema schreiben
+    by_user: "von %{user}"
+    page_nr: "Seite %{nr}"
+    footer_message: "Two's company. Three's a forum. More's a Beast."
+    suspended_user_post: Dieser Beitrag wurde entfernt
+    searching_for: Suche nach
+    count_forums:
+      zero: kein Forum
+      one: 1 Forum
+      other: "%{num} Foren"
+    count_users:
+      zero: kein Benutzer
+      one: 1 Benutzer
+      other: "%{num} Benutzer"
+    count_users_active:
+      zero: kein aktiver Benutzer
+      one: 1 aktiver Benutzer
+      other: "%{num} aktive Benutzer"
+    count_users_lurking:
+      zero: kein nur-lesender Benutzer
+      one: 1 nur-lesender Benutzer
+      other: "%{num} nur-lesende Benutzer"
+    count_topics:
+      zero: kein Thema
+      one: 1 Thema
+      other: "%{num} Themen"
+    count_posts:
+      zero: kein Beitrag
+      one: 1 Beitrag
+      other: "%{num} Beiträge"
+    count_posts_found:
+      zero: kein Beitrag gefunden
+      one: 1 Beitrag gefunden
+      other: "%{count} Beiträge gefunden"
+    sidebar:
+      beast_title: "Was ist Beast?"
+      beast_desc: "Ein kleines, schlankes Forum mit einem furchterregenden Namen."
+    admin:
+      title: Administration
+      create_new_forum: Neues Forum anlegen

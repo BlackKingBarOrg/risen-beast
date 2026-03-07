@@ -1,0 +1,130 @@
+en:
+  txt:
+    forums: Forums
+    users: Users
+    search: Search
+    settings: Settings
+    signup: "Sign Up"
+    login: Login
+    logout: Logout
+    pages: Pages
+    page_next: next
+    page_prev: previous
+    recent_posts: Recent Posts
+    searching_for: Searching for
+    by_user: "by %{user}"
+    in_forum: "in %{forum}"
+    beast_title: Risen Beast
+    footer_message: "Two's company. Three's a forum. More's a Beast."
+    invalid_login: Invalid login
+    successful_login: Logged in successfully
+    logged_out: You have been logged out.
+    forum_created: Forum was successfully created.
+    forum_updated: Forum was successfully updated.
+    activation_required: "Thanks for signing up! Please click the link in your email to activate your account"
+    locked_topic: This topic is locked.
+    latest_post: Latest Post
+    recent_activity: Recent Activity
+    no_recent_activity: No recent activity
+    new_topic: New Topic
+    post_topic: Post Topic
+    reply_to_topic: Reply to this topic
+    goto_last_page: go to last page
+    page_nr: "Page %{nr}"
+    suspended_user_post: This post was removed
+    post_age: "%{when} ago"
+    count_forums:
+      zero: no forum
+      one: 1 forum
+      other: "%{num} forums"
+    count_users:
+      zero: no users
+      one: 1 user
+      other: "%{num} users"
+    count_users_active:
+      zero: no active users
+      one: 1 active user
+      other: "%{num} active users"
+    count_users_lurking:
+      zero: no lurking users
+      one: 1 lurking user
+      other: "%{num} lurking users"
+    count_voices:
+      zero: no voices
+      one: 1 voice
+      other: "%{num} voices"
+    count_topics:
+      zero: no topics
+      one: 1 topic
+      other: "%{num} topics"
+    count_posts:
+      zero: no posts
+      one: 1 post
+      other: "%{num} posts"
+    count_posts_found:
+      zero: no posts found
+      one: 1 post found
+      other: "%{count} posts found"
+    sidebar:
+      beast_title: "What is Beast?"
+      beast_desc: "A small, lean forum with a scary name, based on Ruby on Rails."
+    admin:
+      title: Administration
+      create_new_forum: Create New Forum
+      admin_and_moderation: Admin & Moderation
+      remove_moderated_forum: "The user can moderate the following forums. Click to remove their moderation."
+      remove_user_as_moderator: "Remove user as moderator of '%{forum}'?"
+      add_as_moderator: Add as Moderator
+      user_is_an_administrator: User is an Administrator
+      suspend_user_account: Suspend User Account
+      user_account_is_suspended: User Account is Suspended
+      unsuspend_user_account: Unsuspend User Account
+      edit_user_account: Edit User Account
+      edit_post: Edit Post
+    views_users:
+      find_a_user: Find a User
+      display_name_or_login: Display name or login
+      settings: Settings
+      for_user: "for user %{user}"
+      change_email_or_password: Change email or password
+      update_profile: Update Profile
+      profile: User Profile
+      display_name: "Display Name (leave blank to use login name)"
+      website_title: Website
+      without_http: "without HTTP:// prefix"
+      bio_title: "About me (public)"
+    views_forums:
+      title: Forum Name
+      position: Position
+      desc: Description
+      edit: Edit Forum
+      new: New Forum
+      recent_activity: Recent Activity
+      no_recent_activity: No recent activity
+    views_topics:
+      edit: Edit Topic
+      topic: Topic
+      body: Body
+      save_reply: Save Reply
+      delete_sure: "Are you sure you want to delete this topic?"
+      topic_locked: Topic Locked
+      locked_topic: This topic is locked.
+    views_posts:
+      edit: Edit Post
+      save: Save Post
+      save_reply: Save Reply
+      delete: Delete Post
+      delete_sure: "Are you sure you want to delete this post?"
+      formatting_help: Formatting Help
+      formatting_bold: "*bold*"
+      formatting_italics: "_italics_"
+      formatting_blockquote: "bq. <span>(blockquote)</span>"
+      formatting_list: "* or # <span>lists</span>"
+    views_sites:
+      title: Sites
+      site_title: Name
+      site_host: Hostname
+      create_new_site: Create New Site
+      new: New Site
+      new_desc: "Welcome to your brand new Risen Beast forum. Please give your site a name!"
+      edit: Edit Site

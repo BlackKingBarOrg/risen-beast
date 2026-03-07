@@ -1,0 +1,11 @@
+<div class="crumbs">
+  <%= link_to t('txt.sites', default: 'Sites'), sites_path %> <span class="arrow">&rarr;</span>
+</div>
+
+<h1><%= t('txt.views_sites.new', default: 'New site') %></h1>
+
+<%= form_with model: @site, url: sites_path do |f| %>
+  <p><%= t('txt.views_sites.new_desc', default: 'Welcome to your shiny new Risen Beast forum. Please name your site!') %></p>
+  <%= render partial: "form", locals: { form: f } %>
+  <%= f.submit t('txt.create', default: 'Create') %> <%= t('txt.or', default: 'or') %> <%= link_to(t('txt.cancel', default: 'Cancel'), sites_path) %>
+<% end %>

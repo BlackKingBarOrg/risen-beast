@@ -1,0 +1,18 @@
+<h1><%= t('txt.views_topics.edit', default: 'Edit Topic') %></h1>
+
+<% if @topic.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(@topic.errors.count, "error") %> prohibited this topic from being saved:</h2>
+    <ul>
+      <% @topic.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @topic, url: forum_topic_path(@forum, @topic), method: :patch do |f| %>
+  <%= render partial: "form", locals: { form: f } %>
+  <br />
+  <%= f.submit t('txt.save_changes', default: 'Save changes') %> <%= t('txt.or', default: 'or') %> <%= link_to(t('txt.cancel', default: 'Cancel'), forum_topic_path(@forum, @topic)) %>
+<% end %>

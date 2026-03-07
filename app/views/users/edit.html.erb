@@ -1,0 +1,48 @@
+<% content_for :right do %>
+  <h5><%= t('txt.views_users.avatars_title', default: 'Avatars') %></h5>
+  <p><%= t('txt.views_users.gravatar_notice', default: 'To have your very own avatar displayed on this forum visit %{gravatar} and sign up for a free gravatar.', gravatar: '<a href="http://www.gravatar.com/" title="Gravatar - Globally Recognized Avatars">Gravatar</a>').html_safe %></p>
+
+  <% if current_user.admin? %>
+    <%= form_with model: @user, url: make_admin_user_path(@user) do |f| %>
+      <h5>Admin</h5>
+      <p>
+        <%= f.check_box :admin %>
+        <label for="user_admin"><%= t('txt.admin.user_is_an_administrator', default: 'User is an administrator') %></label>
+      </p>
+      <p>
+        <%= f.submit t('txt.save', default: 'Save') %>
+      </p>
+    <% end %>
+  <% end %>
+<% end %>
+
+<h1><%= t('txt.views_users.settings', default: 'Settings') %></h1>
+
+<p class="subtitle"><%= t('txt.views_users.for_user', default: 'for %{user}', user: @user.display_name) %>
+  <% if @user.login != @user.display_name %>
+    (<%= @user.login %>)
+  <% end %>
+</p>
+
+<% if @user.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: user_path(@user), method: :patch do |f| %>
+  <%= render partial: "settings", locals: { settings: f } %>
+  <p><%= f.submit t('txt.views_users.change_email_or_password', default: 'Change e-mail or password') %></p>
+<% end %>
+
+<br />
+
+<%= form_with model: @user, url: user_path(@user), method: :patch do |f| %>
+  <%= render partial: "contact_info", locals: { settings: f } %>
+  <%= f.submit t('txt.views_users.update_profile', default: 'Update profile') %> <%= t('txt.or', default: 'or') %> <%= link_to(t('txt.cancel', default: 'Cancel'), user_path(@user)) %>
+<% end %>
