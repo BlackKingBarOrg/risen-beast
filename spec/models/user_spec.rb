@@ -102,6 +102,25 @@ RSpec.describe User do
     expect(user.remember_token_expires_at).to be_between(before, after)
   end
 
+  it "generates a non-deterministic remember token" do
+    user = create(:user)
+    expires_at = 2.weeks.from_now.utc.change(usec: 0)
+    user.remember_me_until(expires_at)
+    first_token = user.remember_token
+
+    user.remember_me_until(expires_at)
+    expect(user.remember_token).not_to eq(first_token)
+  end
+
+  it "rotates remember token on refresh" do
+    user = create(:user)
+    user.remember_me
+    first_token = user.remember_token
+
+    user.refresh_token
+    expect(user.remember_token).not_to eq(first_token)
+  end
+
   it "suspends user" do
     user = create(:user)
     user.suspend!
