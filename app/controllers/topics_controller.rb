@@ -1,4 +1,5 @@
 class TopicsController < ApplicationController
+  before_action :login_required, only: [:new, :edit, :create, :update, :destroy]
   before_action :find_forum
   before_action :find_topic, only: [:show, :edit, :update, :destroy]
 

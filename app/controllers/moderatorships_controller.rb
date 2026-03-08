@@ -1,4 +1,6 @@
 class ModeratorshipsController < ApplicationController
+  before_action :login_required
+
   def create
     @moderatorship = Moderatorship.new(moderatorship_params)
     if @moderatorship.save

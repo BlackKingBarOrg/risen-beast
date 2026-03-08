@@ -1,5 +1,4 @@
 class UsersController < ApplicationController
-  skip_before_action :login_required
   before_action :admin_required, only: [:suspend, :unsuspend, :destroy, :purge, :edit, :make_admin]
   before_action :find_user, only: [:update, :show, :edit, :suspend, :unsuspend, :destroy, :purge]
   before_action :login_required, only: [:settings, :update]
