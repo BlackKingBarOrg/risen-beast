@@ -42,10 +42,10 @@ RSpec.describe User do
   end
 
   it "formats User#bio" do
-    u = User.new(bio: "foo")
+    u = User.new(bio: "**foo**")
     expect(u.bio_html).to be_nil
     u.send(:format_attributes)
-    expect(u.bio_html).to include("foo")
+    expect(u.bio_html).to include("<strong>foo</strong>")
   end
 
   it "sets User#display_name from login if nil" do

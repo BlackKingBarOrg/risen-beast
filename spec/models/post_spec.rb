@@ -18,11 +18,12 @@ RSpec.describe Post do
     expect(p.errors[:body]).not_to be_empty
   end
 
-  it "formats body html" do
-    p = Post.new(body: "bar")
+  it "formats body html as markdown and sanitizes unsafe tags" do
+    p = Post.new(body: "**bar**\n\n<script>alert('xss')</script>")
     expect(p.body_html).to be_nil
     p.send(:format_attributes)
-    expect(p.body_html).to include("bar")
+    expect(p.body_html).to include("<strong>bar</strong>")
+    expect(p.body_html).not_to include("<script")
   end
 end
 

@@ -2,10 +2,10 @@ require 'rails_helper'
 
 RSpec.describe Forum do
   it "formats description html" do
-    f = Forum.new(description: "bar")
+    f = Forum.new(description: "_bar_")
     expect(f.description_html).to be_nil
     f.send(:format_attributes)
-    expect(f.description_html).to include("bar")
+    expect(f.description_html).to include("<em>bar</em>")
   end
 
   it "lists topics with sticky topics first" do

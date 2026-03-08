@@ -26,9 +26,6 @@ gem "pagy", "~> 9.0"
 # Ordered lists (forum positions)
 gem "acts_as_list"
 
-# Textile markup rendering
-gem "RedCloth"
-
 # Markdown rendering
 gem "redcarpet"
 

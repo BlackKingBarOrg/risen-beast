@@ -1,7 +1,6 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    RedCloth (4.3.4)
     aasm (5.5.2)
       concurrent-ruby (~> 1.0)
     actioncable (8.0.4)
@@ -409,7 +408,6 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  RedCloth
   aasm
   acts_as_list
   bcrypt (~> 3.1.7)
