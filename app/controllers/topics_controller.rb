@@ -1,6 +1,7 @@
 class TopicsController < ApplicationController
   before_action :find_forum
   before_action :find_topic, only: [:show, :edit, :update, :destroy]
+  before_action :ensure_topic_editable, only: [:edit, :update, :destroy]
 
   def index
     respond_to do |format|
@@ -71,5 +72,9 @@ class TopicsController < ApplicationController
 
   def topic_params
     params.expect(topic: [:title, :body, :sticky, :locked])
+  end
+
+  def ensure_topic_editable
+    raise ActiveRecord::RecordNotFound unless @topic.editable_by?(current_user)
   end
 end
