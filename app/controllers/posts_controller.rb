@@ -5,7 +5,7 @@ class PostsController < ApplicationController
 
   def index
     posts_scope = (@parent ? @parent.posts : current_site.posts)
-    posts_scope = Post.search(params[:q]) if params[:q].present? && !@parent
+    posts_scope = Post.search(params[:q]).where(site_id: current_site.id) if params[:q].present? && !@parent
     @pagy, @posts = pagy(posts_scope.order("posts.created_at DESC"))
     @users = @user ? { @user.id => @user } : User.index_from(@posts)
     respond_to do |format|
@@ -53,8 +53,8 @@ class PostsController < ApplicationController
   end
 
   def monitored
-    @user = User.find(params[:user_id])
-    @pagy, @posts = pagy(Post.where(topic_id: @user.monitored_topics.select(:id)).order("posts.created_at DESC"))
+    @user = current_site.all_users.find(params[:user_id])
+    @pagy, @posts = pagy(current_site.posts.where(topic_id: @user.monitored_topics.select(:id)).order("posts.created_at DESC"))
     @users = User.index_from(@posts)
     respond_to do |format|
       format.html { render :index }
@@ -66,9 +66,9 @@ class PostsController < ApplicationController
 
   def find_parents
     if params[:user_id]
-      @parent = @user = User.find(params[:user_id])
+      @parent = @user = current_site.all_users.find(params[:user_id])
     elsif params[:forum_id]
-      @parent = @forum = Forum.friendly.find(params[:forum_id])
+      @parent = @forum = current_site.forums.friendly.find(params[:forum_id])
       @parent = @topic = @forum.topics.friendly.find(params[:topic_id]) if params[:topic_id]
     end
   end
