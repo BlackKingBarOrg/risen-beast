@@ -84,6 +84,13 @@ RSpec.describe "Topics", type: :request do
       get edit_forum_topic_path(forum, topic)
       expect(response).to have_http_status(:ok)
     end
+
+    it "returns not found for a different logged-in user" do
+      other_user = create(:user, site: site, login: "not-owner", email: "not-owner@example.com")
+      login_as(other_user)
+      get edit_forum_topic_path(forum, topic)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   describe "POST /forums/:forum_id/topics (create)" do
@@ -126,6 +133,18 @@ RSpec.describe "Topics", type: :request do
         expect(response).to have_http_status(:unprocessable_entity)
       end
     end
+
+    context "as a different logged-in user" do
+      let!(:other_user) { create(:user, site: site, login: "unauthorized", email: "unauthorized@example.com") }
+
+      before { login_as(other_user) }
+
+      it "returns not found and does not update the topic" do
+        put forum_topic_path(forum, topic), params: { topic: { title: "Should Not Update" } }
+        expect(response).to have_http_status(:not_found)
+        expect(topic.reload.title).not_to eq("Should Not Update")
+      end
+    end
   end
 
   describe "DELETE /forums/:forum_id/topics/:id (destroy)" do
@@ -136,6 +155,23 @@ RSpec.describe "Topics", type: :request do
 
     it "destroys topic and redirects to forum when logged in" do
       login_as(user)
+      expect {
+        delete forum_topic_path(forum, topic)
+      }.to change(Topic, :count).by(-1)
+      expect(response).to redirect_to(forum)
+    end
+
+    it "returns not found for a different logged-in user" do
+      other_user = create(:user, site: site, login: "cannot-delete", email: "cannot-delete@example.com")
+      login_as(other_user)
+      expect {
+        delete forum_topic_path(forum, topic)
+      }.not_to change(Topic, :count)
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "allows admin to destroy the topic" do
+      login_as(admin)
       expect {
         delete forum_topic_path(forum, topic)
       }.to change(Topic, :count).by(-1)

@@ -11,35 +11,48 @@ RSpec.describe "Moderatorships", type: :request do
   end
 
   describe "POST /moderatorships (create)" do
-    before { login_as(admin) }
+    context "as admin" do
+      before { login_as(admin) }
 
-    context "with valid attributes" do
-      it "creates a moderatorship" do
-        expect {
-          post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: forum.id } }
-        }.to change(Moderatorship, :count).by(1)
-        expect(response).to redirect_to(user_path(user))
-        expect(flash[:notice]).to be_present
+      context "with valid attributes" do
+        it "creates a moderatorship" do
+          expect {
+            post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: forum.id } }
+          }.to change(Moderatorship, :count).by(1)
+          expect(response).to redirect_to(user_path(user))
+          expect(flash[:notice]).to be_present
+        end
+      end
+
+      context "with missing forum_id" do
+        it "redirects back to user without creating" do
+          expect {
+            post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: "" } }
+          }.not_to change(Moderatorship, :count)
+          expect(response).to redirect_to(user_path(user))
+        end
+      end
+
+      context "with duplicate moderatorship" do
+        let!(:existing) { create(:moderatorship, user: user, forum: forum) }
+
+        it "does not create a duplicate" do
+          expect {
+            post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: forum.id } }
+          }.not_to change(Moderatorship, :count)
+          expect(response).to redirect_to(user_path(user))
+        end
       end
     end
 
-    context "with missing forum_id" do
-      it "redirects back to user without creating" do
-        expect {
-          post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: "" } }
-        }.not_to change(Moderatorship, :count)
-        expect(response).to redirect_to(user_path(user))
-      end
-    end
+    context "as non-admin" do
+      before { login_as(user) }
 
-    context "with duplicate moderatorship" do
-      let!(:existing) { create(:moderatorship, user: user, forum: forum) }
-
-      it "does not create a duplicate" do
+      it "denies creation" do
         expect {
           post moderatorships_path, params: { moderatorship: { user_id: user.id, forum_id: forum.id } }
         }.not_to change(Moderatorship, :count)
-        expect(response).to redirect_to(user_path(user))
+        expect(response).to redirect_to(new_session_path)
       end
     end
   end
@@ -47,13 +60,26 @@ RSpec.describe "Moderatorships", type: :request do
   describe "DELETE /moderatorships/:id (destroy)" do
     let!(:moderatorship) { create(:moderatorship, user: user, forum: forum) }
 
-    before { login_as(admin) }
+    context "as admin" do
+      before { login_as(admin) }
 
-    it "destroys the moderatorship and redirects" do
-      expect {
-        delete moderatorship_path(moderatorship)
-      }.to change(Moderatorship, :count).by(-1)
-      expect(response).to redirect_to(user_path(user))
+      it "destroys the moderatorship and redirects" do
+        expect {
+          delete moderatorship_path(moderatorship)
+        }.to change(Moderatorship, :count).by(-1)
+        expect(response).to redirect_to(user_path(user))
+      end
+    end
+
+    context "as non-admin" do
+      before { login_as(user) }
+
+      it "denies deletion" do
+        expect {
+          delete moderatorship_path(moderatorship)
+        }.not_to change(Moderatorship, :count)
+        expect(response).to redirect_to(new_session_path)
+      end
     end
   end
 end
