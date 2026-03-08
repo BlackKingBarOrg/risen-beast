@@ -1,5 +1,6 @@
 class PostsController < ApplicationController
   include ActionView::RecordIdentifier
+  before_action :login_required, only: [:create, :edit, :update, :destroy]
   before_action :find_parents
   before_action :find_post, only: [:edit, :update, :destroy]
 

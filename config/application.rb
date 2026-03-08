@@ -22,7 +22,6 @@ module AlteredBeastNew
     # in config/environments, which are processed later.
     #
     config.time_zone = "UTC"
-    config.action_controller.raise_on_missing_callback_actions = false
     config.i18n.default_locale = :en
     config.i18n.available_locales = [:en, :de]
   end

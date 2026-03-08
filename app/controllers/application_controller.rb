@@ -6,7 +6,6 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_page
   before_action :set_language
-  before_action :login_required, only: [:new, :edit, :create, :update, :destroy]
 
   rescue_from Site::UndefinedError do |e|
     redirect_to new_site_path
