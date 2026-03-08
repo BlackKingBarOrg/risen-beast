@@ -4,7 +4,7 @@
   <% if admin? %>
     <% if @user.active? && !@user.suspended? %>
       <%= form_with model: @user.moderatorships.build do |f| %>
-        <h6><%= t('txt.admin.admin_and_moderation', default: 'Admin &amp; Moderation').html_safe %></h6>
+        <h6><%= t('txt.admin.admin_and_moderation', default: 'Admin & Moderation') %></h6>
 
         <% unless @user.forums.empty? -%>
           <p><%= t('txt.admin.remove_moderated_forum', default: 'This user can moderate the following forums. Click one to remove.') %></p>

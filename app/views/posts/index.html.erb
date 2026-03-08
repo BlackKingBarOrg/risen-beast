@@ -12,7 +12,7 @@
   <%= t('txt.count_posts_found', count: @posts.size) %>
 </p>
 
-<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+<%= pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
 
 <table border="0" cellspacing="0" cellpadding="0" class="posts wide">
   <% @posts.each_with_index do |post, index| %>
@@ -39,10 +39,10 @@
           <%= t('txt.topic', default: 'Topic') %>: <%= link_to post.topic.title, forum_topic_path(post.forum, post.topic) %>
         </p>
 
-        <%== post.body_html %>
+        <%= sanitize(post.body_html) %>
       </td>
     </tr>
   <% end %>
 </table>
 
-<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+<%= pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
