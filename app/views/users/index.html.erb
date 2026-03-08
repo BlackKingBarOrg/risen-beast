@@ -13,7 +13,7 @@
   <%= user_count %>: <%= active_user_count %>, <%= lurking_user_count %>
 </p>
 
-<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+<%= pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
 
 <table border="0" cellspacing="0" cellpadding="0" class="wide forums">
   <tr>
@@ -44,4 +44,4 @@
   <% end %>
 </table>
 
-<%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+<%= pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
