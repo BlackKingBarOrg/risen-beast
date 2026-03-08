@@ -19,6 +19,6 @@ Rails.application.configure do
   end
 
   # Required for inline importmap bootstrap and other nonce-backed inline tags.
-  config.content_security_policy_nonce_generator = ->(request) { request.session.id.to_s }
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
   config.content_security_policy_nonce_directives = %w(script-src style-src)
 end
