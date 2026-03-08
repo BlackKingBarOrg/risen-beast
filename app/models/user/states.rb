@@ -45,7 +45,7 @@ module User::States
 
   def do_activation
     self.deleted_at = nil
-    self.activation_code = Digest::SHA1.hexdigest(Time.now.to_s.chars.shuffle.join)
+    self.activation_code = SecureRandom.hex(20)
     UserMailer.signup_notification(self).deliver_later
   end
 

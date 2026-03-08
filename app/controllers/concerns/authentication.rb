@@ -75,7 +75,8 @@ module Authentication
   end
 
   def login_from_cookie
-    user = cookies[:auth_token] && User.find_by(remember_token: cookies[:auth_token])
+    token = cookies[:auth_token]
+    user = token && User.find_by(remember_token: token)
     if user && user.remember_token?
       self.current_user = user
       handle_remember_cookie!(false)
@@ -97,7 +98,9 @@ module Authentication
 
   def valid_remember_cookie?
     return nil unless @current_user
-    @current_user.remember_token? && (cookies[:auth_token] == @current_user.remember_token)
+    return false unless @current_user.remember_token? && cookies[:auth_token].present?
+
+    ActiveSupport::SecurityUtils.secure_compare(cookies[:auth_token], @current_user.remember_token)
   end
 
   def handle_remember_cookie!(new_cookie_flag)
@@ -117,7 +120,10 @@ module Authentication
   def send_remember_cookie!
     cookies["auth_token"] = {
       value: @current_user.remember_token,
-      expires: @current_user.remember_token_expires_at
+      expires: @current_user.remember_token_expires_at,
+      httponly: true,
+      same_site: :lax,
+      secure: Rails.env.production?
     }
   end
 end

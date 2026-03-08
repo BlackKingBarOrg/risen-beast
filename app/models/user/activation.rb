@@ -20,7 +20,7 @@ module User::Activation
 
   def remember_me_until(time)
     self.remember_token_expires_at = time
-    self.remember_token = Digest::SHA1.hexdigest("--#{remember_token_expires_at}--#{email}--")
+    self.remember_token = SecureRandom.urlsafe_base64(48)
     save(validate: false)
   end
 
@@ -30,7 +30,7 @@ module User::Activation
 
   def refresh_token
     if remember_token?
-      self.remember_token = Digest::SHA1.hexdigest("--#{remember_token_expires_at}--#{email}--")
+      self.remember_token = SecureRandom.urlsafe_base64(48)
       save(validate: false)
     end
   end
