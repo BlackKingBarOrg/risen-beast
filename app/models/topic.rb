@@ -58,11 +58,15 @@ class Topic < ApplicationRecord
   end
 
   def update_cached_post_fields(post)
-    if remaining_post = post.frozen? ? recent_post : post
-      self.class.where(id: id).update_all([
-        "last_updated_at = ?, last_user_id = ?, last_post_id = ?, posts_count = ?",
-        remaining_post.created_at, remaining_post.user_id, remaining_post.id, posts.count
-      ])
+    if remaining_post = post.destroyed? ? recent_post : post
+      attrs = {
+        last_updated_at: remaining_post.created_at,
+        last_user_id: remaining_post.user_id,
+        last_post_id: remaining_post.id,
+        posts_count: posts.count
+      }
+      update_columns(attrs)
+      assign_attributes(attrs)
     else
       destroy
     end
@@ -98,20 +102,20 @@ class Topic < ApplicationRecord
   def set_post_forum_id
     return unless @old_forum_id
     posts.update_all(forum_id: forum_id)
-    Forum.where(id: @old_forum_id).update_all("posts_count = posts_count - #{posts_count}")
-    Forum.where(id: forum_id).update_all("posts_count = posts_count + #{posts_count}")
+    Forum.update_counters(@old_forum_id, posts_count: -posts_count)
+    Forum.update_counters(forum_id, posts_count: posts_count)
   end
 
   def count_user_posts_for_counter_cache
     @cached_posts_count = posts.count
-    @user_posts = posts.group_by(&:user_id)
+    @user_post_counts = posts.group(:user_id).count
   end
 
   def update_cached_forum_and_user_counts
-    Forum.where(id: forum_id).update_all("posts_count = posts_count - #{@cached_posts_count}")
-    Site.where(id: site_id).update_all("posts_count = posts_count - #{@cached_posts_count}")
-    @user_posts.each do |user_id, user_posts|
-      User.where(id: user_id).update_all("posts_count = posts_count - #{user_posts.size}")
+    Forum.update_counters(forum_id, posts_count: -@cached_posts_count)
+    Site.update_counters(site_id, posts_count: -@cached_posts_count)
+    @user_post_counts.each do |user_id, count|
+      User.update_counters(user_id, posts_count: -count)
     end
   end
 end

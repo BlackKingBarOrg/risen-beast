@@ -61,7 +61,7 @@ class User < ApplicationRecord
 
   def seen!
     now = Time.now.utc
-    self.class.where(id: id).update_all(["last_seen_at = ?", now])
+    update_columns(last_seen_at: now)
     write_attribute :last_seen_at, now
   end
 
