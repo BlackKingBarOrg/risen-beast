@@ -22,6 +22,22 @@ RSpec.describe "Forums", type: :request do
       get forums_path
       expect(response).to have_http_status(:ok)
     end
+
+    it "hides private forums from anonymous users" do
+      private_forum = create(:forum, site: site, state: "private", name: "Staff Forum")
+      get forums_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(forum.name)
+      expect(response.body).not_to include(private_forum.name)
+    end
+
+    it "shows private forums to admins" do
+      private_forum = create(:forum, site: site, state: "private", name: "Staff Forum")
+      login_as(admin)
+      get forums_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(private_forum.name)
+    end
   end
 
   describe "GET /forums/:id (show)" do
@@ -40,6 +56,33 @@ RSpec.describe "Forums", type: :request do
     it "supports pagination" do
       get forum_path(forum), params: { page: 2 }
       expect(response).to have_http_status(:ok)
+    end
+
+    it "returns not found for anonymous users on private forums" do
+      private_forum = create(:forum, site: site, state: "private")
+      get forum_path(private_forum)
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "renders private forums for admins" do
+      private_forum = create(:forum, site: site, state: "private")
+      login_as(admin)
+      get forum_path(private_forum)
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "escapes user display_name in latest post row" do
+      attacker = create(:user,
+        site: site,
+        login: "xss-attacker",
+        email: "xss-attacker@example.com",
+        display_name: "<script>alert('xss')</script>")
+      create(:topic, forum: forum, user: attacker, site: site, body: "payload")
+
+      get forum_path(forum)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("<script>alert('xss')</script>")
+      expect(response.body).to include("&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;")
     end
   end
 

@@ -75,7 +75,8 @@
       <td class="lp">
         <abbr class="updated" title="<%= topic.last_updated_at.xmlschema %>"><%= t('txt.post_age', when: time_ago_in_words(topic.last_updated_at), default: "posted %{when} ago") %></abbr>
         <% if topic.last_user -%>
-          <%= t('txt.by_user', default: 'by %{user}', user: "<span class=\"author\"><strong class=\"fn\">#{topic.last_user.display_name}</strong></span>").html_safe %>
+          <% user_label = content_tag(:span, content_tag(:strong, topic.last_user.display_name, class: "fn"), class: "author") %>
+          <%= t('txt.by_user', default: 'by %{user}', user: user_label).html_safe %>
         <% end -%>
         <span><%= link_to t('txt.view', default: 'view'), forum_topic_path(@forum, topic, page: topic.last_page, anchor: dom_id(topic.recent_post)) %></span>
       </td>

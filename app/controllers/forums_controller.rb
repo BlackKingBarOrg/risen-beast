@@ -3,11 +3,12 @@ class ForumsController < ApplicationController
 
   def index
     session[:forums_page] = nil
-    @forums = current_site.ordered_forums
+    @forums = current_site.ordered_forums.visible_to(current_user)
   end
 
   def show
     @forum = current_site.forums.friendly.find(params[:id])
+    raise ActiveRecord::RecordNotFound unless @forum.visible_to?(current_user)
     (session[:forums] ||= {})[@forum.id] = Time.now.utc
     (session[:forums_page] ||= Hash.new(1))[@forum.id] = current_page if current_page > 1
     @pagy, @topics = pagy(@forum.topics)

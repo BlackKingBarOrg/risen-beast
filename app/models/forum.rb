@@ -1,11 +1,14 @@
 class Forum < ApplicationRecord
   include HtmlFormatting
 
+  STATES = %w[public private invitation].freeze
+
   formats_attributes :description
 
   acts_as_list
 
   validates :name, presence: true
+  validates :state, inclusion: { in: STATES }
 
   belongs_to :site
 
@@ -33,6 +36,25 @@ class Forum < ApplicationRecord
   has_many :moderators, through: :moderatorships, source: :user
 
   scope :ordered, -> { order(:position) }
+  scope :visible_to, ->(user) {
+    if user&.admin?
+      all
+    elsif user
+      left_outer_joins(:moderatorships)
+        .where("forums.state = ? OR moderatorships.user_id = ?", "public", user.id)
+        .distinct
+    else
+      where(state: "public")
+    end
+  }
+
+  def visible_to?(user)
+    return true if state == "public"
+    return true if user&.admin?
+    return false unless user
+
+    moderatorships.exists?(user_id: user.id)
+  end
 
   def to_param
     slug

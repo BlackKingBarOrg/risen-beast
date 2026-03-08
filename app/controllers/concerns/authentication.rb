@@ -117,7 +117,10 @@ module Authentication
   def send_remember_cookie!
     cookies["auth_token"] = {
       value: @current_user.remember_token,
-      expires: @current_user.remember_token_expires_at
+      expires: @current_user.remember_token_expires_at,
+      secure: request.ssl? || Rails.application.config.force_ssl,
+      httponly: true,
+      same_site: :lax
     }
   end
 end

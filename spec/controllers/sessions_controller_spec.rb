@@ -30,6 +30,14 @@ RSpec.describe "Sessions", type: :request do
         expect(cookies[:auth_token]).to be_present
       end
 
+      it "sets secure cookie attributes for remember_me token" do
+        post session_path, params: { login: user.login, password: "test1234", remember_me: "1" }
+        cookie_header = Array(response.headers["Set-Cookie"]).join("\n").downcase
+        expect(cookie_header).to include("auth_token=")
+        expect(cookie_header).to include("httponly")
+        expect(cookie_header).to include("samesite=lax")
+      end
+
       it "does not remember me when not requested" do
         post session_path, params: { login: user.login, password: "test1234", remember_me: "0" }
         expect(response).to redirect_to("/")
