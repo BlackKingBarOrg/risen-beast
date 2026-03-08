@@ -102,6 +102,15 @@ RSpec.describe User do
     expect(user.remember_token_expires_at).to be_between(before, after)
   end
 
+  it "rotates remember token when refreshing" do
+    user = create(:user)
+    user.remember_me
+    initial_token = user.remember_token
+
+    user.refresh_token
+    expect(user.reload.remember_token).not_to eq(initial_token)
+  end
+
   it "suspends user" do
     user = create(:user)
     user.suspend!
