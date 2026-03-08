@@ -53,7 +53,7 @@ module Authentication
         store_location
         redirect_to new_session_path
       end
-      format.any(:json, :xml) do
+      format.json do
         request_http_basic_authentication "Web Password"
       end
     end

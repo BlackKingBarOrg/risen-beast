@@ -11,18 +11,11 @@ class PostsController < ApplicationController
     respond_to do |format|
       format.html
       format.atom
-      format.xml { render xml: @posts }
     end
   end
 
   def show
-    respond_to do |format|
-      format.html { redirect_to forum_topic_path(@forum, @topic) }
-      format.xml do
-        find_post
-        render xml: @post
-      end
-    end
+    redirect_to forum_topic_path(@forum, @topic)
   end
 
   def edit
