@@ -21,12 +21,10 @@ class Post < ApplicationRecord
     forum.name
   end
 
-  def self.search(query, options = {})
-    scope = all
-    scope = scope.where("LOWER(posts.body) LIKE ?", "%#{query}%") if query.present?
+  def self.search(query, scope: all)
+    scope = scope.where("LOWER(posts.body) LIKE ?", "%#{query.to_s.downcase}%") if query.present?
     scope = scope.joins("INNER JOIN topics ON posts.topic_id = topics.id INNER JOIN forums AS f ON topics.forum_id = f.id")
                  .select("posts.*, topics.title as topic_title, f.name as forum_name")
-                 .order("posts.created_at DESC")
     scope
   end
 
