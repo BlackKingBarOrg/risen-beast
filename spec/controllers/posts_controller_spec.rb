@@ -7,6 +7,10 @@ RSpec.describe "Posts", type: :request do
   let!(:forum) { create(:forum, site: site) }
   let!(:topic) { create(:topic, forum: forum, user: user, site: site) }
   let!(:existing_post) { topic.posts.first || create(:post, topic: topic, forum: forum, user: user, site: site) }
+  let!(:other_site) { create(:site, :other) }
+  let!(:other_user) { create(:user, site: other_site) }
+  let!(:other_forum) { create(:forum, site: other_site) }
+  let!(:other_topic) { create(:topic, forum: other_forum, user: other_user, site: other_site) }
 
   def login_as(u)
     post session_path, params: { login: u.login, password: "test1234" }
@@ -45,6 +49,18 @@ RSpec.describe "Posts", type: :request do
       get user_posts_path(user)
       expect(response).to have_http_status(:ok)
     end
+
+    it "returns not found for users in another site" do
+      get user_posts_path(other_user)
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "GET /users/:user_id/monitored (monitored posts)" do
+    it "returns not found for users in another site" do
+      get monitored_posts_path(other_user)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   describe "GET /forums/:forum_id/topics/:topic_id/posts/:id (show)" do
@@ -52,6 +68,13 @@ RSpec.describe "Posts", type: :request do
       login_as(user)
       get forum_topic_post_path(forum, topic, existing_post)
       expect(response).to redirect_to(forum_topic_path(forum, topic))
+    end
+  end
+
+  describe "GET /forums/:forum_id/posts with cross-site forum" do
+    it "returns not found" do
+      get forum_posts_path(other_forum)
+      expect(response).to have_http_status(:not_found)
     end
   end
 
