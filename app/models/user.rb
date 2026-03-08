@@ -69,12 +69,6 @@ class User < ApplicationRecord
     id.to_s
   end
 
-  def to_xml(options = {})
-    options[:except] ||= []
-    options[:except] += [:email, :password_digest, :admin]
-    super
-  end
-
   def should_generate_new_friendly_id?
     login_changed? || super
   end

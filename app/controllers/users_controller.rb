@@ -46,15 +46,11 @@ class UsersController < ApplicationController
 
   def update
     @user = admin? ? find_user : current_user
-    respond_to do |format|
-      if @user.update(user_params)
-        flash[:notice] = "User account was successfully updated."
-        format.html { redirect_to(settings_path) }
-        format.xml { head :ok }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.xml { render xml: @user.errors, status: :unprocessable_entity }
-      end
+    if @user.update(user_params)
+      flash[:notice] = "User account was successfully updated."
+      redirect_to(settings_path)
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
