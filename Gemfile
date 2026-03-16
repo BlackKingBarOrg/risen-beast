@@ -21,7 +21,7 @@ gem "aasm"
 gem "friendly_id", "~> 5.5"
 
 # Pagination
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.4"
 
 # Ordered lists (forum positions)
 gem "acts_as_list"
